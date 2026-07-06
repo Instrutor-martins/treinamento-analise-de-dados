@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel ModaFina - Inteligência de Vendas</title>
+    
+    <!-- Premium Font -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <!-- Data Source -->
+    <script src="data.js"></script>
+    
+    <!-- Application Logic -->
+    <script src="dashboard.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="brand-section">
+                <h1><i class="fas fa-chart-line"></i> ModaFina Analytics</h1>
+                <p>Painel Interativo de Vendas, Faturamento e Metricas de Performance</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="btn-theme-toggle" title="Alternar Tema Escuro/Claro">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="btn btn-secondary" id="btn-reset-filters">
+                    <i class="fas fa-undo"></i> Limpar Filtros
+                </button>
+            </div>
+        </header>
+
+        <!-- Filters Section -->
+        <section class="filter-card animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="filter-title">
+                <i class="fas fa-sliders-h" style="color: var(--primary);"></i> Filtros e Segmentações
+            </div>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="filter-start-date">Data Inicial</label>
+                    <input type="date" id="filter-start-date" class="filter-control">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-end-date">Data Final</label>
+                    <input type="date" id="filter-end-date" class="filter-control">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-category">Categoria</label>
+                    <select id="filter-category" class="filter-control">
+                        <option value="all">Todas as Categorias</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-size">Tamanho</label>
+                    <select id="filter-size" class="filter-control">
+                        <option value="all">Todos os Tamanhos</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-state">Estado (UF)</label>
+                    <select id="filter-state" class="filter-control">
+                        <option value="all">Todos os Estados</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-payment">Forma de Pagamento</label>
+                    <select id="filter-payment" class="filter-control">
+                        <option value="all">Todas as Formas</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Grid -->
+        <section class="kpi-grid animate-fade-in" style="animation-delay: 0.3s;">
+            <!-- KPI 1 -->
+            <div class="kpi-card faturamento">
+                <div class="kpi-info">
+                    <span class="kpi-label">Faturamento Total</span>
+                    <span class="kpi-value" id="kpi-faturamento">R$ 0,00</span>
+                </div>
+                <div class="kpi-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+            </div>
+            <!-- KPI 2 -->
+            <div class="kpi-card pedidos">
+                <div class="kpi-info">
+                    <span class="kpi-label">Total de Vendas</span>
+                    <span class="kpi-value" id="kpi-pedidos">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+            </div>
+            <!-- KPI 3 -->
+            <div class="kpi-card pecas">
+                <div class="kpi-info">
+                    <span class="kpi-label">Peças Vendidas</span>
+                    <span class="kpi-value" id="kpi-pecas">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <i class="fas fa-boxes"></i>
+                </div>
+            </div>
+            <!-- KPI 4 -->
+            <div class="kpi-card ticket">
+                <div class="kpi-info">
+                    <span class="kpi-label">Ticket Médio</span>
+                    <span class="kpi-value" id="kpi-ticket">R$ 0,00</span>
+                </div>
+                <div class="kpi-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+            </div>
+            <!-- KPI 5 -->
+            <div class="kpi-card avaliacao">
+                <div class="kpi-info">
+                    <span class="kpi-label">Nota de Avaliação Média</span>
+                    <span class="kpi-value" id="kpi-avaliacao">0.00</span>
+                </div>
+                <div class="kpi-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid: Row 1 -->
+        <section class="charts-grid-row-1 animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-chart-area" style="color: var(--primary);"></i> Faturamento ao Longo do Tempo</div>
+                </div>
+                <div class="chart-body" id="chart-sales-time"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-align-left" style="color: var(--success);"></i> Faturamento por Categoria</div>
+                </div>
+                <div class="chart-body" id="chart-category-revenue"></div>
+            </div>
+        </section>
+
+        <!-- Charts Grid: Row 2 -->
+        <section class="charts-grid-row-2 animate-fade-in" style="animation-delay: 0.5s;">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-chart-pie" style="color: var(--info);"></i> Distribuição de Pedidos por Categoria</div>
+                </div>
+                <div class="chart-body" id="chart-category-orders"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-map-marker-alt" style="color: var(--warning);"></i> Faturamento por Estado</div>
+                </div>
+                <div class="chart-body" id="chart-state-revenue"></div>
+            </div>
+        </section>
+
+        <!-- Charts Grid: Row 3 -->
+        <section class="charts-grid-row-3 animate-fade-in" style="animation-delay: 0.6s;">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-chart-pie" style="color: var(--success);"></i> Proporção por Forma de Pagamento</div>
+                </div>
+                <div class="chart-body" id="chart-payment-method"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fas fa-star" style="color: var(--danger);"></i> Avaliação Média por Categoria</div>
+                </div>
+                <div class="chart-body" id="chart-category-rating"></div>
+            </div>
+        </section>
+
+        <!-- Transactions Table Grid -->
+        <section class="table-card animate-fade-in" style="animation-delay: 0.7s;">
+            <div class="table-header-wrapper">
+                <div class="chart-title">
+                    <i class="fas fa-list" style="color: var(--primary);"></i> Transações Recentes
+                </div>
+                <div class="table-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="table-search" class="filter-control" placeholder="Buscar na tabela...">
+                </div>
+                <button class="btn btn-primary" id="btn-export-csv">
+                    <i class="fas fa-file-export"></i> Exportar Dados
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Categoria</th>
+                            <th>Tamanho</th>
+                            <th>Preço Unitário</th>
+                            <th>Quantidade</th>
+                            <th>Estado</th>
+                            <th>Pagamento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Table rows generated dynamically by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="table-info">Mostrando 1 a 10 de 700 registros</span>
+                <div class="pagination-controls" id="pagination-wrapper">
+                    <!-- Pagination buttons generated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+        
+    </div>
+</body>
+</html>
